@@ -1,286 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy — Share Notification</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
-    rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0a0a0f;
-      --surface: #12121a;
-      --surface2: #1a1a26;
-      --border: #2a2a3d;
-      --accent: #6c63ff;
-      --accent2: #4ecdc4;
-      --text: #e8e8f0;
-      --text-muted: #8888aa;
-      --text-dim: #555570;
-      --success: #4ecdc4;
-      --radius: 12px;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg); color: var(--text);
-      font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.75; min-height: 100vh;
-    }
-
-    body::before {
-      content: ''; position: fixed; inset: 0;
-      background-image: linear-gradient(rgba(108, 99, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(108, 99, 255, 0.03) 1px, transparent 1px);
-      background-size: 40px 40px; pointer-events: none; z-index: 0;
-    }
-
-    .wrapper { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; padding: 60px 24px 100px; }
-    .header { text-align: center; margin-bottom: 64px; animation: fadeUp 0.6s ease both; }
-
-    .app-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--surface2); border: 1px solid var(--border); border-radius: 999px;
-      padding: 6px 16px 6px 10px; font-size: 13px; color: var(--text-muted);
-      margin-bottom: 28px; font-family: 'DM Mono', monospace;
-    }
-
-    .app-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 8px var(--accent2); animation: pulse 2s ease infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-
-    h1 {
-      font-size: clamp(32px, 6vw, 52px); font-weight: 600; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 16px;
-      background: linear-gradient(135deg, #fff 0%, var(--text-muted) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-    }
-
-    .header-meta { font-size: 14px; color: var(--text-dim); font-family: 'DM Mono', monospace; }
-
-    .zero-banner {
-      background: linear-gradient(135deg, rgba(78, 205, 196, 0.08), rgba(108, 99, 255, 0.08));
-      border: 1px solid rgba(78, 205, 196, 0.2); border-radius: var(--radius);
-      padding: 24px 28px; margin-bottom: 48px; display: flex; align-items: flex-start; gap: 16px;
-      animation: fadeUp 0.6s 0.1s ease both;
-    }
-
-    .zero-banner .icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
-    .zero-banner strong { display: block; color: var(--accent2); font-size: 15px; font-weight: 600; margin-bottom: 4px; }
-    .zero-banner p { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
-
-    .section { margin-bottom: 48px; animation: fadeUp 0.6s ease both; }
-    .section:nth-child(2) { animation-delay: 0.15s; }
-    .section:nth-child(3) { animation-delay: 0.2s; }
-    .section:nth-child(4) { animation-delay: 0.25s; }
-    .section:nth-child(5) { animation-delay: 0.3s; }
-    .section:nth-child(6) { animation-delay: 0.35s; }
-    .section:nth-child(7) { animation-delay: 0.4s; }
-
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-
-    .section-label { font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
-    h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.5px; color: var(--text); margin-bottom: 16px; }
-    p { color: var(--text-muted); font-size: 15px; line-height: 1.8; }
-    p+p { margin-top: 12px; }
-
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; margin-top: 16px; }
-
-    .perm-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
-    .perm-table thead tr { border-bottom: 1px solid var(--border); }
-    .perm-table th { text-align: left; padding: 10px 16px; color: var(--text-dim); font-weight: 500; font-family: 'DM Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
-    .perm-table td { padding: 14px 16px; color: var(--text-muted); border-bottom: 1px solid rgba(42, 42, 61, 0.5); vertical-align: top; }
-    .perm-table tr:last-child td { border-bottom: none; }
-    .perm-table td:first-child { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--accent2); white-space: nowrap; }
-
-    .no-data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
-    @media (max-width: 520px) { .no-data-grid { grid-template-columns: 1fr; } }
-
-    .no-data-item { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-size: 14px; color: var(--text-muted); }
-    .no-data-item .x { width: 20px; height: 20px; border-radius: 50%; background: rgba(255, 80, 80, 0.12); border: 1px solid rgba(255, 80, 80, 0.2); display: flex; align-items: center; justify-content: center; font-size: 11px; color: #ff5050; flex-shrink: 0; }
-
-    .third-party-list { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
-    .third-party-list li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-muted); }
-    .third-party-list li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--text-dim); flex-shrink: 0; }
-
-    .highlight { background: rgba(108, 99, 255, 0.06); border: 1px solid rgba(108, 99, 255, 0.15); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 16px 20px; margin-top: 16px; font-size: 14px; color: var(--text-muted); line-height: 1.7; }
-
-    .contact-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; margin-top: 16px; display: flex; align-items: center; gap: 20px; }
-    .contact-icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(108, 99, 255, 0.12); border: 1px solid rgba(108, 99, 255, 0.2); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
-    .contact-card a { color: var(--accent); text-decoration: none; font-family: 'DM Mono', monospace; font-size: 14px; }
-    .contact-card a:hover { text-decoration: underline; }
-    .contact-card .label { font-size: 13px; color: var(--text-dim); margin-bottom: 4px; }
-
-    .footer { text-align: center; font-size: 13px; color: var(--text-dim); font-family: 'DM Mono', monospace; padding-top: 32px; border-top: 1px solid var(--border); }
-    .footer span { color: var(--accent); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy - Share Notification</title>
+<style>
+:root{--bg:#fff;--text:#1c2024;--muted:#5b6470;--line:#e3e7eb;--soft:#f5f8f7;--accent:#0b7a4b}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1417;--text:#e9edf0;--muted:#a3adb6;--line:#2a3238;--soft:#171e22;--accent:#4ade80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:32px;line-height:1.2;margin:0 0 4px}
+h2{font-size:20px;margin:40px 0 8px}
+h3{font-size:16px;margin:20px 0 4px}
+.meta{color:var(--muted);margin:0 0 28px}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+.box p{margin:0}
+a{color:var(--accent)}
+li{margin:6px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+footer{margin-top:48px;color:var(--muted);font-size:14px}
+</style>
 </head>
-
 <body>
-  <div class="wrapper">
+<main>
+<h1>Privacy Policy</h1>
+<p class="meta">Share Notification for Android, iPhone and web. Last updated: December 24, 2026</p>
 
-    <div class="header">
-      <div class="app-badge">
-        <span class="dot"></span>
-        com.share.notification
-      </div>
-      <h1>Privacy Policy</h1>
-      <p class="header-meta">Last updated: March 17, 2026</p>
-    </div>
+<div class="box"><p><strong>In short:</strong> Share Notification copies notifications from the apps you choose to your own account in the cloud, so you can read them on your other devices. That means the content of those notifications is stored on our servers, hosted by Google Firebase. We do not sell it or use it for advertising.</p></div>
 
-    <div class="zero-banner">
-      <div class="icon">🔒</div>
-      <div>
-        <strong>Your Privacy, Clearly Explained</strong>
-        <p>Share Notification does not collect personal data directly. We use Firebase Analytics and Crashlytics to
-          improve app stability and experience. All your notification settings and preferences stay entirely on your
-          device.</p>
-      </div>
-    </div>
+<h2>Information we collect</h2>
+<div class="scroll"><table>
+<tr><th>Information</th><th>Why we use it</th></tr>
+<tr><td><strong>Account details</strong><br>Email address and account ID. If you sign in with Google, also the name and profile photo Google provides.</td><td>To sign you in and link your devices</td></tr>
+<tr><td><strong>Notification content</strong><br>App name, title, text and time of each notification from the apps you select, and the name of the device it came from.</td><td>To show your notifications on your other devices</td></tr>
+<tr><td><strong>Device identifiers</strong><br>A push notification token and a device ID. On Android the device ID is the advertising ID. On iPhone it is Apple's identifier for vendor.</td><td>To deliver alerts to the right devices</td></tr>
+<tr><td><strong>Usage and crash data</strong><br>Actions in the app, device model, system version and crash reports. Usage data is linked to your account ID.</td><td>To fix problems and improve the app</td></tr>
+<tr><td><strong>Webhook settings</strong> (Android, optional)<br>The addresses and headers you enter.</td><td>To send notifications to a service you choose</td></tr>
+</table></div>
 
-    <div class="section">
-      <div class="section-label">01 — Overview</div>
-      <h2>What This Policy Covers</h2>
-      <p>This Privacy Policy explains how Share Notification handles your information. Share Notification is an Android
-        utility app for managing and sharing notifications. Your notification settings and preferences are stored locally
-        on your device and never transmitted. However, we do use Firebase services (Analytics and Crashlytics) to help
-        improve app stability and user experience.</p>
-    </div>
+<h2>Notifications can contain sensitive information</h2>
+<p>Notifications may include private messages, sign-in codes, or banking alerts. Only notifications from apps you select are collected, and you can change your selection or stop sharing at any time. We recommend not selecting apps whose notifications you would not want stored in the cloud.</p>
+<p>The iPhone app only displays notifications from your other devices. It does not read notifications received on the iPhone.</p>
 
-    <div class="section">
-      <div class="section-label">02 — Data Collection</div>
-      <h2>What We Do & Don't Collect</h2>
-      <p>Share Notification does <strong style="color: var(--text)">not</strong> directly collect any of the following:
-      </p>
+<h2>Who we share information with</h2>
+<p>We do not sell your personal information. These services process information for the app:</p>
+<ul>
+<li><strong>Google Firebase</strong> provides sign-in, cloud storage, push delivery, analytics and crash reports. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+<li><strong>Apple Push Notification service</strong> delivers alerts to iPhones, including the notification's title and text. See the <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>.</li>
+<li><strong>Webhooks you set up</strong> receive the content of your notifications. This only happens if you add one.</li>
+</ul>
+<p>We may also disclose information if the law requires it.</p>
 
-      <div class="no-data-grid">
-        <div class="no-data-item"><span class="x">✕</span> Personal information</div>
-        <div class="no-data-item"><span class="x">✕</span> Usage data or analytics</div>
-        <div class="no-data-item"><span class="x">✕</span> Device identifiers</div>
-        <div class="no-data-item"><span class="x">✕</span> IP addresses</div>
-        <div class="no-data-item"><span class="x">✕</span> Location data</div>
-        <div class="no-data-item"><span class="x">✕</span> Contacts or messages</div>
-        <div class="no-data-item"><span class="x">✕</span> Photos or media</div>
-        <div class="no-data-item"><span class="x">✕</span> App usage statistics</div>
-      </div>
+<h2>Advertising</h2>
+<p>The Android app shows ads. Our advertising partners may collect your advertising ID, IP address, device information and how you interact with ads. We do not give them the content of your notifications. The partners are:</p>
+<ul>
+<li>Google AdMob: <a href="https://policies.google.com/privacy">privacy policy</a></li>
+<li>Meta Audience Network: <a href="https://www.facebook.com/privacy/policy/">privacy policy</a></li>
+<li>Unity Ads: <a href="https://unity.com/legal/privacy-policy">privacy policy</a></li>
+</ul>
+<p>You can reset or delete your advertising ID in your Android settings. The iPhone app does not show ads.</p>
 
-      <div class="highlight">
-        Firebase Analytics and Crashlytics may collect anonymous technical data such as device model, OS version, and
-        crash logs. This is used solely to improve app performance and fix bugs. It cannot be used to identify you
-        personally.
-      </div>
-    </div>
+<h2>How long we keep information</h2>
+<ul>
+<li><strong>Inbox notifications</strong> are given an expiry date and removed after it. You can delete them sooner in the app.</li>
+<li><strong>Saved notifications</strong> are kept until you delete them or your account.</li>
+<li><strong>Account details</strong> are kept until you delete your account.</li>
+</ul>
 
-    <div class="section">
-      <div class="section-label">03 — Permissions</div>
-      <h2>Why We Request Permissions</h2>
-      <p>Share Notification requests only the permissions necessary to function. No permission is used to collect or
-        transmit data.</p>
+<h2>Your choices</h2>
+<ul>
+<li>Delete single notifications, or all of them, from the app.</li>
+<li>Turn off sharing, or change which apps are shared, in Settings on Android.</li>
+<li>Turn alerts on or off in Settings.</li>
+<li>Delete your account in Settings. This deletes your notifications, saved notifications and sign-in.</li>
+<li>Email us to ask for a copy of your information, or to have any remaining information deleted, including webhook settings.</li>
+</ul>
 
-      <div class="card" style="padding: 0; overflow: hidden;">
-        <table class="perm-table">
-          <thead>
-            <tr>
-              <th>Permission</th>
-              <th>Purpose</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>POST_NOTIFICATIONS</td>
-              <td>Display and manage notifications</td>
-            </tr>
-            <tr>
-              <td>INTERNET</td>
-              <td>Required for Firebase Analytics and Crashlytics reporting</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+<h2>Security</h2>
+<p>Information is encrypted while it travels between your devices and our servers. It is not end-to-end encrypted. No online service can guarantee complete security, so please use a strong password and only sign in on devices you trust.</p>
 
-    <div class="section">
-      <div class="section-label">04 — Third Parties</div>
-      <h2>Third Party Services</h2>
-      <p>Share Notification does not use any advertising SDKs or cloud sync services. Specifically, we do not use:</p>
+<h2>Using the app responsibly</h2>
+<p>Only set up Share Notification on devices you own or have permission to monitor.</p>
 
-      <ul class="third-party-list" style="margin-top: 16px;">
-        <li>Advertising SDKs — the app is 100% ad-free</li>
-        <li>Cloud storage or sync services</li>
-      </ul>
+<h2>Children</h2>
+<p>Share Notification is not directed at children under 13, and we do not knowingly collect their information. If you believe a child has used the app, contact us and we will delete the information.</p>
 
-      <div class="highlight" style="margin-top: 20px;">
-        <strong style="color: var(--text); display: block; margin-bottom: 8px;">Firebase (Google)</strong>
-        We use Firebase services provided by Google LLC for the following purposes:
-        <br><br>
-        <strong style="color: var(--accent2)">Firebase Analytics</strong> — collects anonymous usage data such as screen
-        views and app events to help us understand how the app is used and improve the user experience. This data is
-        aggregated and cannot be used to identify you personally.
-        <br><br>
-        <strong style="color: var(--accent2)">Firebase Crashlytics</strong> — automatically collects crash reports when
-        the app encounters an error. This helps us identify and fix bugs quickly. Crash reports may include device
-        model, OS version, and app version at the time of the crash.
-        <br><br>
-        Firebase is governed by Google's Privacy Policy. You can learn more at <a
-          href="https://policies.google.com/privacy" target="_blank"
-          style="color: var(--accent);">policies.google.com/privacy</a>
-      </div>
-    </div>
+<h2>International use</h2>
+<p>Your information may be processed in countries other than your own, including in the European Union and the United States, where our service providers operate.</p>
 
-    <div class="section">
-      <div class="section-label">05 — Local Storage</div>
-      <h2>All Data Stays On Your Device</h2>
-      <p>The app stores your notification settings and preferences locally on your device. Nothing is ever sent to any
-        server.</p>
+<h2>Changes to this policy</h2>
+<p>If we change this policy, we will post the new version here and update the date at the top.</p>
 
-      <div class="highlight">
-        This local data is entirely under your control. Uninstalling the app removes all stored data from your device.
-        We have no copy of it and no way to access it.
-      </div>
-    </div>
+<h2>Contact</h2>
+<p>Questions or requests: <a href="mailto:shinewanna97@gmail.com">shinewanna97@gmail.com</a></p>
 
-    <div class="section">
-      <div class="section-label">06 — Security</div>
-      <h2>Your Data is Private</h2>
-      <p>All your notification settings and preferences are stored entirely on your device. We have no access to your
-        data because we never receive it in the first place.</p>
-    </div>
-
-    <div class="section">
-      <div class="section-label">07 — Children</div>
-      <h2>Safe for All Ages</h2>
-      <p>Since Share Notification does not collect personal data, there is no risk of collecting information from users
-        of any age, including children under 13. The app is safe for all users.</p>
-    </div>
-
-    <div class="section">
-      <div class="section-label">08 — Updates</div>
-      <h2>Changes to This Policy</h2>
-      <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated
-        date at the top. We encourage you to review this page periodically. Continued use of the app after changes means
-        you accept the updated policy.</p>
-    </div>
-
-    <div class="section">
-      <div class="section-label">09 — Contact</div>
-      <h2>Questions?</h2>
-      <p>If you have any questions about this Privacy Policy, feel free to reach out. We respond to every message.</p>
-
-      <div class="contact-card">
-        <div class="contact-icon">📩</div>
-        <div>
-          <div class="label">Email us at</div>
-          <a href="mailto:shinewanna97@gmail.com">shinewanna97@gmail.com</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="footer">
-      <p>© 2026 <span>Share Notification</span> · com.share.notification · Myanmar</p>
-      <p style="margin-top: 8px;">Privacy Policy · Last updated March 17, 2026</p>
-    </div>
-
-  </div>
+<footer>Share Notification. <a href="../support/">Support</a></footer>
+</main>
 </body>
-
 </html>
